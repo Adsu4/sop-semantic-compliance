@@ -1,0 +1,60 @@
+## SOP Compliance Monitoring Project — Full Notes
+
+**Hardware:** Ryzen 5 laptop, RTX 3050 6GB VRAM, 12GB RAM, Windows, Python 3.13.7
+**Model:** qwen2.5vl:3b running locally via Ollama (http://localhost:11434)
+**Project folder:** `C:\Users\adhar\sop_project`
+
+---
+
+### What's installed
+- Python 3.13.7 (already present)
+- `pip install ultralytics opencv-python requests psutil`
+- PyTorch with CUDA: `torch 2.6.0+cu124` + `torchvision 0.21.0+cu124` (installed via `--index-url https://download.pytorch.org/whl/cu124`, since the default cu121 wheels don't support Python 3.13)
+- GPU confirmed working: `torch.cuda.is_available()` → True, detects "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+- Ollama installed, `qwen2.5vl:3b` model pulled (3.2GB) — must run `ollama serve` in a separate terminal before scripts will connect (was the cause of one ConnectionRefusedError earlier)
+
+### Test video and SOP
+- Video: `car_assembly.mp4` (EV manufacturing footage), ~157.6s long, last ~10s is a title/contact-info card that must be trimmed from scanning
+- SOP flattened into a 17-step list (from your provided EV assembly breakdown):
+  Coil unwinding → Flattening → Laser cutting → Stamping/pressing → Forming panels → Robotic welding → Framing → Painting → Motor assembly → Electronics integration → Battery placement → Undercarriage work → Suspension & brakes → Wiring → Windshield install → Final roll-off → Quality inspection
+
+### Version history of `sop_scanner.py`
+
+**v1 — keyword-matching approach**
+- Grabbed frames at intervals, sent to qwen2.5vl asking for an open-text description, matched description against per-step keyword lists.
+- Stopped at first matching step per frame (bug) → fixed to check all steps and log multiple matches per frame.
+- Iterated on interval timing: 5s → 3s → 4s. Results:
+  - 5s interval: 10/17 steps (59%)
+  - 3s interval: 12/17 steps (71%) — best result, but slower
+  - 4s interval: 10/17 steps (59%) — same misses as 5s in that run
+- Persistent misses across all intervals: Flattening, Stamping/pressing, Undercarriage work, Windshield install (and Final roll-off / Battery placement / Wiring were interval-dependent)
+- Found and fixed a false positive: "hood" keyword matched a worker cleaning a hood, not actually forming one — needed more specific phrases like "car hood" instead of bare "hood"
+- Known tradeoff: tighter sampling (3s) catches more short-duration steps but takes longer to scan; looser sampling (5s) is faster but skips steps that only appear briefly
+
+**v2 — bounded classification approach (current version, based on MonitorVLM-v2 paper concepts)**
+- Replaced open-text description + keyword matching with direct classification: model is shown the fixed 17-step list (+ "None of the above") and must respond with `STEP: <number>` and `CONFIDENCE: <1-5>`
+- Added confidence-based triage: anything below confidence 3/5 gets logged separately under "flagged for manual review" instead of auto-accepted
+- Added rolling context: last 3 detected steps are fed back into the prompt as a hint (carried over from the original BFIOT-era project's "rolling context" idea)
+- Not yet run/tested — this is the next thing to execute and compare against the best keyword result (12/17 at 3s)
+
+### What we learned from the MonitorVLM-v2 research paper
+Applicable ideas pulled in:
+1. **Bounded/finite output space** beats open-ended description + keyword matching — now implemented in v2
+2. **Confidence self-report as an entropy proxy** — Ollama doesn't expose real token logprobs easily, so used a self-reported 1-5 confidence score instead of true Shannon entropy — implemented in v2
+3. **Rolling context of recent steps** — implemented in v2
+4. **Two-pass disambiguation** (ask again with only the ambiguous candidates) — discussed, not yet implemented
+Not applicable to this project's scale: SymPO/RL training, LoRA fine-tuning, GRPO/DAPO, multi-GPU training, YOLO personnel-sentinel prefiltering, Grad-CAM — all assume a labeled training dataset and multi-GPU infra you don't have here.
+
+---
+
+### What's next
+1. **Run v2 (`sop_scanner.py` with STEP/CONFIDENCE format)** on `car_assembly.mp4` and compare completion rate + flagged-review list against the best keyword run (12/17)
+2. Depending on results:
+   - If bounded classification catches previously-missed steps (Flattening, Stamping, Undercarriage, Windshield) → keep this approach, tune confidence threshold
+   - If some steps still never get detected across approaches → treat as genuine model-coverage gaps (same conclusion the original BFIOT project reached with moondream on the egg-factory video) and report honestly as partial coverage
+3. Possible follow-ups once detection is solid:
+   - Build the two-pass disambiguation for ambiguous/flagged frames
+   - Build the Streamlit frontend (paste SOP as text, upload video, live-updating page, end-of-run summary report) — this was planned in the original BFIOT project (Phase 2) but never built
+   - Add YOLO back in now that you have GPU headroom, if you want visual bounding boxes alongside the VLM's step reasoning (optional — wasn't required for the classification pipeline itself)
+
+Want me to run through step 1 with you now (i.e., you paste the v2 output and we tune from there), or should I go ahead and draft the two-pass disambiguation logic first?

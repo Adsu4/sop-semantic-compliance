@@ -1,0 +1,694 @@
+/* ════════════════════════════════════════════════════════════════
+   SOP Compliance Engine — Windows XP Luna Theme
+   ════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Tahoma&display=swap');
+
+:root {
+  /* XP Luna Blue palette */
+  --xp-blue: #0054E3;
+  --xp-blue-dark: #003399;
+  --xp-blue-light: #3a8afd;
+  --xp-blue-gradient-start: #0058ee;
+  --xp-blue-gradient-end: #3593ff;
+  --xp-titlebar-start: #0058ee;
+  --xp-titlebar-end: #3a8afd;
+
+  --xp-green: #44a744;
+  --xp-green-dark: #2d8e2d;
+  --xp-green-light: #d5f5d5;
+
+  --xp-silver: #ece9d8;
+  --xp-silver-dark: #aca899;
+  --xp-silver-light: #f5f3eb;
+
+  --xp-btn-face: #ece9d8;
+  --xp-btn-highlight: #ffffff;
+  --xp-btn-shadow: #aca899;
+  --xp-btn-dark-shadow: #716f64;
+
+  --xp-window-bg: #f5f3eb;
+  --xp-body-bg: #3a6ea5;
+  --xp-desktop-bg: #3a6ea5;
+
+  --xp-text: #000000;
+  --xp-text-muted: #555555;
+  --xp-white: #ffffff;
+
+  --xp-warn-bg: #fff3cd;
+  --xp-warn-border: #e6c200;
+  --xp-warn-text: #856404;
+
+  --xp-red: #cc0000;
+  --xp-orange: #ff8c00;
+
+  --font: 'Tahoma', 'Segoe UI', Geneva, Verdana, sans-serif;
+  --font-mono: 'Lucida Console', 'Courier New', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--xp-desktop-bg);
+  color: var(--xp-text);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.4;
+  min-height: 100vh;
+}
+
+/* ──── XP Classic Button ──── */
+.btn {
+  font-family: var(--font);
+  font-size: 12px;
+  padding: 4px 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--xp-btn-face);
+  color: var(--xp-text);
+  border: 2px outset var(--xp-btn-highlight);
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+  min-height: 26px;
+}
+.btn:active:not(:disabled) {
+  border-style: inset;
+  border-color: var(--xp-btn-dark-shadow) var(--xp-btn-highlight) var(--xp-btn-highlight) var(--xp-btn-dark-shadow);
+  padding: 5px 15px 3px 17px;
+}
+.btn:disabled {
+  color: var(--xp-btn-shadow);
+  cursor: default;
+}
+.btn:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #79b346 0%, #4e9a06 50%, #3d7c05 100%);
+  color: var(--xp-white);
+  border-color: #6db03b #2e6b04 #2e6b04 #6db03b;
+  font-weight: bold;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+}
+.btn-primary:active:not(:disabled) {
+  background: linear-gradient(180deg, #3d7c05 0%, #4e9a06 100%);
+  border-color: #2e6b04 #6db03b #6db03b #2e6b04;
+}
+
+.btn-blue {
+  background: linear-gradient(180deg, #4facfe 0%, #0054e3 50%, #003dc0 100%);
+  color: var(--xp-white);
+  border-color: #7ec0ff #002c8a #002c8a #7ec0ff;
+  font-weight: bold;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+}
+.btn-blue:active:not(:disabled) {
+  background: linear-gradient(180deg, #003dc0 0%, #0054e3 100%);
+  border-color: #002c8a #7ec0ff #7ec0ff #002c8a;
+}
+
+.btn-outline {
+  background: var(--xp-btn-face);
+  color: var(--xp-text);
+}
+
+/* ──── XP Window Chrome ──── */
+.xp-window {
+  background: var(--xp-window-bg);
+  border: 2px solid;
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.25);
+}
+.xp-titlebar {
+  background: linear-gradient(180deg, var(--xp-titlebar-start) 0%, var(--xp-titlebar-end) 45%, var(--xp-titlebar-start) 100%);
+  color: var(--xp-white);
+  padding: 6px 10px;
+  font-weight: bold;
+  font-size: 13px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #003399;
+  user-select: none;
+}
+
+/* ──── Header / Taskbar ──── */
+.header {
+  background: linear-gradient(180deg, #2a5fad 0%, #245dab 40%, #1b4d91 100%);
+  border-bottom: 2px solid #0d3267;
+  padding: 4px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 38px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-icon {
+  width: 24px; height: 24px;
+  background: linear-gradient(135deg, #4e9a06 0%, #73d216 100%);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: var(--font);
+  border-radius: 50%;
+  border: 1px solid #2e6b04;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.brand-name {
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--xp-white);
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+/* Status Pill */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  background: linear-gradient(180deg, #fff 0%, #e8e8e0 100%);
+  border: 1px solid var(--xp-btn-shadow);
+  font-family: var(--font);
+  font-size: 11px;
+  color: var(--xp-text);
+}
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #cc0000;
+  border: 1px solid #990000;
+}
+.status-dot.active {
+  background: #44a744;
+  border-color: #2d8e2d;
+}
+
+/* ──── Inputs ──── */
+input, textarea {
+  width: 100%;
+  padding: 4px 6px;
+  border: 2px inset;
+  border-color: var(--xp-btn-shadow) var(--xp-btn-highlight) var(--xp-btn-highlight) var(--xp-btn-shadow);
+  background: #fff;
+  font-family: var(--font);
+  font-size: 12px;
+  color: var(--xp-text);
+}
+input:focus, textarea:focus {
+  outline: none;
+}
+
+/* ──── Views ──── */
+.view-section {
+  display: none;
+}
+.view-section.active {
+  display: block;
+}
+
+/* ──── Setup Wizard ──── */
+.setup-container {
+  max-width: 620px;
+  width: 100%;
+  margin: 30px auto;
+}
+
+.setup-card {
+  background: var(--xp-window-bg);
+  border: 2px solid;
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.setup-card h3 {
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: var(--xp-blue-dark);
+}
+
+.upload-zone {
+  border: 2px inset;
+  border-color: var(--xp-btn-shadow) var(--xp-btn-highlight) var(--xp-btn-highlight) var(--xp-btn-shadow);
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  background: #fff;
+  transition: background 0.1s;
+}
+.upload-zone:hover {
+  background: #e8f0fe;
+}
+
+/* SOP Dynamic List */
+.sop-dynamic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sop-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sop-input-number {
+  font-family: var(--font);
+  font-size: 12px;
+  color: var(--xp-blue);
+  width: 22px;
+  text-align: right;
+  font-weight: bold;
+}
+.sop-input-field { flex: 1; }
+.sop-btn-remove {
+  background: var(--xp-btn-face);
+  border: 1px outset var(--xp-btn-highlight);
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+  color: var(--xp-red);
+  cursor: pointer;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.sop-btn-remove:active {
+  border-style: inset;
+  border-color: var(--xp-btn-dark-shadow) var(--xp-btn-highlight) var(--xp-btn-highlight) var(--xp-btn-dark-shadow);
+}
+
+/* ──── Dashboard Grid ──── */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 8px;
+  padding: 8px;
+  height: calc(100vh - 38px);
+}
+
+/* ──── XP Panel (Window) ──── */
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel-header {
+  background: linear-gradient(180deg, var(--xp-titlebar-start) 0%, var(--xp-titlebar-end) 45%, var(--xp-titlebar-start) 100%);
+  color: var(--xp-white);
+  padding: 5px 10px;
+  font-weight: bold;
+  font-size: 12px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #003399;
+}
+.panel-title {
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: bold;
+}
+.panel-body {
+  background: var(--xp-window-bg);
+  border: 2px solid;
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+  border-top: none;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ──── Video Frame ──── */
+.video-frame-container {
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 380px;
+  overflow: hidden;
+  border-bottom: 2px solid var(--xp-btn-dark-shadow);
+}
+.video-frame-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ──── Log Panel ──── */
+.log-panel-wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.log-panel-header {
+  background: linear-gradient(180deg, #e8e4d8 0%, #d6d2c4 100%);
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--xp-text-muted);
+  border-bottom: 1px solid var(--xp-btn-shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.log-scroller {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  background: #fff;
+  border: 2px inset;
+  border-color: var(--xp-btn-shadow) var(--xp-btn-highlight) var(--xp-btn-highlight) var(--xp-btn-shadow);
+  margin: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--xp-text);
+}
+.log-line {
+  margin-bottom: 3px;
+  padding-left: 4px;
+  border-left: 2px solid transparent;
+}
+.log-line.success { border-color: var(--xp-green); color: var(--xp-green-dark); }
+.log-line.warning { border-color: var(--xp-orange); color: var(--xp-warn-text); }
+.log-line.error { border-color: var(--xp-red); color: var(--xp-red); }
+.log-line.json { color: var(--xp-blue-dark); }
+
+/* Semantic AI Log Card */
+.semantic-log-card {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.semantic-log-section {
+  margin-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.semantic-log-label {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 11px;
+}
+
+.semantic-log-val-inference {
+  color: #0284c7;
+  padding-left: 6px;
+}
+
+.semantic-log-val-sop {
+  color: #475569;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-left: 2px solid #3b82f6;
+  border-radius: 2px;
+  font-size: 10.5px;
+}
+
+.semantic-log-val-comp {
+  color: #334155;
+  padding-left: 6px;
+  font-style: italic;
+}
+
+.semantic-log-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.badge-match {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+  font-weight: 700;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.badge-nomatch {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  font-weight: 700;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.semantic-log-decision {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* ──── SOP Checklist Sidebar ──── */
+.checklist-scroller {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sop-step-item {
+  border: 1px solid var(--xp-btn-shadow);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  font-family: var(--font);
+  font-size: 12px;
+  cursor: pointer;
+}
+.sop-step-item.active {
+  border-color: var(--xp-blue);
+  background: #d8e8ff;
+}
+.sop-step-item.done {
+  border-color: var(--xp-green);
+  background: var(--xp-green-light);
+}
+.sop-step-item.skipped {
+  border-color: var(--xp-warn-border);
+  background: var(--xp-warn-bg);
+}
+
+.step-number {
+  color: var(--xp-text-muted);
+  width: 22px;
+  text-align: right;
+  font-weight: bold;
+  font-size: 11px;
+}
+.sop-step-item.active .step-number { color: var(--xp-blue); }
+.sop-step-item.done .step-number { color: var(--xp-green-dark); }
+
+.step-title {
+  flex: 1;
+  color: var(--xp-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.step-status {
+  font-weight: bold;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.sop-step-item .step-status { color: var(--xp-text-muted); }
+.sop-step-item.active .step-status { color: var(--xp-blue); }
+.sop-step-item.done .step-status { color: var(--xp-green-dark); }
+.sop-step-item.skipped .step-status { color: var(--xp-warn-text); }
+
+.step-expand-arrow {
+  font-size: 10px;
+  color: var(--xp-text-muted);
+  transition: transform 0.15s ease;
+  width: 14px;
+  text-align: center;
+}
+.sop-step-item.done .step-expand-arrow { color: var(--xp-green-dark); }
+.sop-step-item.expanded .step-expand-arrow { transform: rotate(90deg); }
+
+/* Dropdown image preview for verified steps */
+.step-image-preview {
+  display: none;
+  padding: 4px;
+  border: 1px solid var(--xp-btn-shadow);
+  border-top: none;
+  background: #f0f0ea;
+  margin-bottom: 3px;
+}
+.step-image-preview.visible {
+  display: block;
+}
+.step-image-preview img {
+  width: 100%;
+  border: 2px inset;
+  border-color: var(--xp-btn-shadow) var(--xp-btn-highlight) var(--xp-btn-highlight) var(--xp-btn-shadow);
+}
+.step-image-caption {
+  font-size: 11px;
+  color: var(--xp-text-muted);
+  padding: 4px 2px 0;
+  font-style: italic;
+}
+
+/* ──── Scrollbars (XP style) ──── */
+::-webkit-scrollbar {
+  width: 17px;
+  height: 17px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f0ea;
+  border: 1px solid #bbb;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d6d2c6 0%, #c0bcb0 100%);
+  border: 1px outset #e8e6de;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b4a8;
+}
+::-webkit-scrollbar-button {
+  display: block;
+  height: 17px;
+  width: 17px;
+  background: var(--xp-btn-face);
+  border: 1px outset;
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+}
+
+/* ──── Report Modal ──── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-backdrop.active { display: flex; }
+.modal-content {
+  background: var(--xp-window-bg);
+  border: 2px solid;
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+  width: 800px;
+  max-width: 95vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.4);
+}
+.modal-body {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+}
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.report-card {
+  border: 1px solid var(--xp-btn-shadow);
+  background: #fff;
+}
+.report-card img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  border-bottom: 1px solid var(--xp-btn-shadow);
+  background: #000;
+}
+.report-card-body {
+  padding: 8px;
+}
+.report-card-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--xp-blue);
+  margin-bottom: 2px;
+}
+.report-card-summary {
+  font-size: 11px;
+  color: var(--xp-text-muted);
+}
+
+/* ──── XP Error Dialog Box (inline) ──── */
+.xp-error-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: var(--xp-window-bg);
+  border: 2px solid;
+  border-color: var(--xp-btn-highlight) var(--xp-btn-dark-shadow) var(--xp-btn-dark-shadow) var(--xp-btn-highlight);
+}
+.xp-error-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 40% 35%, #ff4444 0%, #cc0000 60%, #990000 100%);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 50%;
+  border: 2px solid #880000;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.3), 0 1px 3px rgba(0,0,0,0.3);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.5);
+  font-family: var(--font);
+}
+.xp-error-body {
+  flex: 1;
+  min-width: 0;
+}
+.xp-error-title {
+  font-weight: bold;
+  font-size: 12px;
+  color: var(--xp-text);
+  margin-bottom: 4px;
+}
+.xp-error-msg {
+  font-size: 11px;
+  color: var(--xp-text-muted);
+  line-height: 1.5;
+}

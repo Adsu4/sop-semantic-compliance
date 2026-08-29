@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainVita • SOP Compliance Engine</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Taskbar Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">BV</div>
+      <div class="brand-name">BrainVita Semantic Engine</div>
+    </div>
+    <div class="status-pill">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">Offline</span>
+    </div>
+  </header>
+
+  <!-- VIEW: Setup Wizard -->
+  <section id="viewSetup" class="view-section active">
+    <div class="setup-container">
+      <!-- Title Window -->
+      <div class="panel-header" style="border-radius: 0;">
+        <span class="panel-title">SOP Compliance Setup Wizard</span>
+      </div>
+      <div class="setup-card" style="border-top: none;">
+        <p style="margin-bottom: 12px; color: var(--xp-text-muted); font-size: 12px;">Configure video source and define sequential verification steps.</p>
+        
+        <div class="setup-card">
+          <h3>Step 1: Select Feed Source</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px;">
+            <div class="upload-zone" id="btnUploadVideo">
+              <div style="font-size: 18px; color: var(--xp-blue);">📁 Open Video File</div>
+              <div style="margin-top: 4px; font-size: 11px; color: var(--xp-text-muted);">.mp4, .avi, .mov</div>
+            </div>
+            <div class="upload-zone" id="btnLiveCCTV">
+              <div style="font-size: 18px; color: var(--xp-blue);">📷 Live Webcam</div>
+              <div style="margin-top: 4px; font-size: 11px; color: var(--xp-text-muted);">Local Camera Feed</div>
+            </div>
+          </div>
+          <div id="sourceSelectedText" style="margin-top: 8px; font-size: 12px; color: var(--xp-green-dark); font-weight: bold;"></div>
+          <input type="file" id="fileVideo" accept="video/*" style="display: none;">
+        </div>
+
+        <div class="setup-card">
+          <h3>Step 2: Define SOP Sequence</h3>
+          <div style="margin-top: 8px;">
+            <div id="sopDynamicList" class="sop-dynamic-list"></div>
+            <button id="btnAddSopStep" class="btn btn-outline" style="margin-top: 8px;">➕ Add Step</button>
+          </div>
+        </div>
+        
+        <div style="text-align: right; margin-top: 12px;">
+          <button id="btnProceed" class="btn btn-primary" disabled>▶ Start Monitoring</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: Dashboard -->
+  <section id="viewDashboard" class="view-section">
+    <div class="dashboard-grid">
+      
+      <!-- LEFT: Video + Log -->
+      <div style="display: flex; flex-direction: column; gap: 0; min-height: 0;">
+        <!-- Video Panel -->
+        <div class="panel" style="flex-shrink: 0;">
+          <div class="panel-header">
+            <span class="panel-title" id="feedTitle">Video Feed</span>
+            <div style="display: flex; gap: 4px;">
+              <button id="btnStartEngine" class="btn btn-primary">▶ Start</button>
+              <button id="btnPauseEngine" class="btn" disabled>⏸ Pause</button>
+            </div>
+          </div>
+          <div class="panel-body" style="flex: 0 0 auto;">
+            <div class="video-frame-container">
+              <img id="mainVideoFrame" src="" alt="No Feed">
+            </div>
+          </div>
+        </div>
+
+        <!-- Log Panel -->
+        <div class="panel" style="flex: 1; min-height: 0;">
+          <div class="log-panel-header">
+            <span>Semantic AI Log</span>
+            <span id="latencyDisplay">Latency: --</span>
+          </div>
+          <div class="log-scroller" id="logFeed">
+            <div class="log-line">> Awaiting video feed...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SOP Tracker -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">SOP Sequence Tracker</span>
+          <span id="progressText" style="font-size: 11px;">0 / 0 Verified</span>
+        </div>
+        <div class="panel-body">
+          <div class="checklist-scroller" id="checklistContainer">
+            <!-- Built by JS -->
+          </div>
+          <div style="padding: 8px; border-top: 1px solid var(--xp-btn-shadow);">
+            <button id="btnGenerateReport" class="btn btn-blue" style="width: 100%;">📋 Generate Report</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Report Modal -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal-content">
+      <div class="panel-header">
+        <span class="panel-title">Compliance Report</span>
+        <button id="btnCloseReport" class="btn" style="padding: 2px 8px; font-size: 11px;">✕ Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="report-grid" id="reportGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
